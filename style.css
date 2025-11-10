@@ -2,8 +2,23 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    color: #EEEEEE;
+    font-family: "Mozilla Text";
+}
+
+body {
+    background-color: #222831;
 }
 
 h1 {
     font-family: "Momo Trust Display";
+    font-size: 4rem;
+    color: #00ADB5
+}
+
+#h1-container {
+    display: flex;
+    justify-content: center;
+    background-color: #1A1F24;
+    padding: 20px 0;
 }
