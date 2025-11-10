@@ -39,7 +39,7 @@ html, body {
     background-color: #393E46;
     display: flex;
     flex-direction: column;
-    width: 250px;
+    width: 300px;
     height: 100%;
 }
 
@@ -47,14 +47,58 @@ html, body {
     flex: 1;
 }
 
-#add-goal {
-    background-color: #00ADB5;
+#add-goal, #add {
     color: #EEEEEE;
     border: 1px solid #00FFF5;
     border-radius: 10px;
     font-weight: bold;
     margin: 20px 20px;
     padding: 10px 0;
+}
+
+#add-goal {
+    background-color: #00ADB5;
+}
+
+#goal-list {
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+#goal-list li{
+    margin: 0 0 0 40px;
+    font-size: 1rem;
+}
+
+#goal-list li:hover {
+    font-size: 1.1rem;
+}
+
+#add {
+    background-color: #007C85;
+    font-size: 1rem;
+    align-self: flex-end;
+    padding: 10px 20px;
+}
+
+#add:hover {
+    background-color: #00979F;
+}
+
+#new-goal-div {
+    display: flex;
+    flex-direction: column;
+    margin: 20px 20px;
+    align-items: center;
+}
+
+#new-goal-input {
+    width: 90%;
+    height: 5px;
+    color: black;
+    padding: 20px 5px;
 }
 
 #add-goal:hover {
