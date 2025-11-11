@@ -1,38 +1,118 @@
-let goalList = document.querySelector("#goal-list");
-let addGoal = document.querySelector("#add-goal");
-let sideMenu = document.querySelector("#side-menu");
+// USED CHAT GPT TO HELP FIGURE OUT LOGIC FOR APPLICATION
 
-let tracker = 0;
+let goalListElement = document.querySelector("#goal-list");
+let addGoalButton = document.querySelector("#add-goal");
+let sidebarElement = document.querySelector("#side-menu");
+let mainContentElement = document.querySelector("#main-content");
 
-addGoal.addEventListener("click", () => {
-    tracker++;
-    let newGoalDiv = document.createElement("div");
-    newGoalDiv.id = "new-goal-div";
+let goals = JSON.parse(localStorage.getItem("goals")) || {};
 
-    let newGoalInput = document.createElement("input");
-    newGoalInput.id = "new-goal-input";
-    newGoalInput.type = "text";
+function saveGoals() {
+    localStorage.setItem("goals", JSON.stringify(goals));
+}
 
-    let add = document.createElement("button");
-    add.innerHTML = "Add";
-    add.type = "button";
-    add.id = "add";
+function renderGoals() {
+    goalListElement.innerHTML = "";
 
-    if (tracker > 1) {
-        sideMenu.removeChild(newGoalDiv);
+    for (let goalTitle in goals) {
+        let goalListItem = document.createElement("li");
+        goalListItem.innerHTML = goalTitle;
+
+        if (goals[goalTitle].completed) {
+            goalListItem.style.color = "#00FF88";
+        }
+
+        let deleteButton = document.createElement("button");
+        deleteButton.innerHTML = "X";
+        deleteButton.classList.add("delete-button");
+
+        deleteButton.addEventListener("click", (event) => {
+            event.stopPropagation();
+            delete goals[goalTitle];
+            saveGoals();
+            renderGoals();
+            mainContentElement.innerHTML = "";
+        });
+
+        goalListItem.appendChild(deleteButton);
+
+        goalListItem.addEventListener("click", () => {
+            mainContentElement.innerHTML = "";
+
+            let goalHeader = document.createElement("h2");
+            goalHeader.innerHTML = goalTitle;
+            mainContentElement.appendChild(goalHeader);
+
+            let completeGoalButton = document.createElement("button");
+            completeGoalButton.id = "complete-goal";
+
+            if (goals[goalTitle].completed) {
+                completeGoalButton.innerHTML = "Mark Incomplete";
+            } else {
+                completeGoalButton.innerHTML = "Goal Complete";
+            }
+
+            mainContentElement.appendChild(completeGoalButton);
+
+            let addNoteButton = document.createElement("button");
+            addNoteButton.id = "add-note";
+            addNoteButton.innerHTML = "+ Add Note";
+            mainContentElement.appendChild(addNoteButton);
+
+            let notesContainer = document.createElement("div");
+            notesContainer.id = "notes-container";
+            mainContentElement.appendChild(notesContainer);
+
+            for (let note of goals[goalTitle].notes) {
+                let noteElement = document.createElement("div");
+                noteElement.classList.add("note");
+                noteElement.innerHTML = note;
+                notesContainer.appendChild(noteElement);
+            }
+
+            addNoteButton.addEventListener("click", () => {
+                let newNote = prompt("Enter your note:");
+                if (!newNote) {
+                    return;
+                }
+
+                goals[goalTitle].notes.push(newNote);
+                saveGoals();
+                goalListItem.click();
+            });
+
+            completeGoalButton.addEventListener("click", () => {
+                goals[goalTitle].completed = !goals[goalTitle].completed;
+                saveGoals();
+                renderGoals();
+                goalListItem.click();
+            });
+        });
+
+        goalListElement.appendChild(goalListItem);
+    }
+}
+
+addGoalButton.addEventListener("click", () => {
+    let newGoalTitle = prompt("Enter your new goal:");
+
+    if (!newGoalTitle) {
+        return;
     }
 
-    newGoalDiv.appendChild(newGoalInput);
-    newGoalDiv.appendChild(add);
-    sideMenu.appendChild(newGoalDiv);
+    newGoalTitle = newGoalTitle.trim();
 
-    add.addEventListener("click", () => {
-        let newGoal = document.createElement("li");
-        newGoal.innerHTML = newGoalInput.value;
-        goalList.appendChild(newGoal);
-        
-        newGoalInput.value = "";
-        sideMenu.removeChild(newGoalDiv);
-        tracker = 0;
-    });
+    if (!newGoalTitle) {
+        return;
+    }
+
+    if (goals[newGoalTitle]) {
+        return alert("Goal already exists!");
+    }
+
+    goals[newGoalTitle] = { notes: [], completed: false };
+    saveGoals();
+    renderGoals();
 });
+
+renderGoals();

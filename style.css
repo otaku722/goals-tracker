@@ -16,7 +16,11 @@ body {
 h1 {
     font-family: "Momo Trust Display";
     font-size: 3.5rem;
-    color: #00ADB5
+    color: #00ADB5;
+}
+
+h2 {
+    margin: 20px 0 0 20px;
 }
 
 html, body {
@@ -45,19 +49,25 @@ html, body {
 
 #main-content {
     flex: 1;
+    padding: 20px;
 }
 
-#add-goal, #add {
+#add-goal, #add-note, #complete-goal {
     color: #EEEEEE;
     border: 1px solid #00FFF5;
     border-radius: 10px;
     font-weight: bold;
     margin: 20px 20px;
     padding: 10px 0;
+    background-color: #00ADB5;
 }
 
-#add-goal {
-    background-color: #00ADB5;
+#add-goal:hover, #add-note:hover, #complete-goal:hover {
+    background-color: #009CA3;
+}
+
+#add-note, #complete-goal {
+    padding: 10px 20px;
 }
 
 #goal-list {
@@ -67,40 +77,33 @@ html, body {
     gap: 25px;
 }
 
-#goal-list li{
+#goal-list li {
     margin: 0 0 0 40px;
     font-size: 1rem;
 }
 
 #goal-list li:hover {
-    font-size: 1.1rem;
+    transform: scale(1.05);
 }
 
-#add {
-    background-color: #007C85;
-    font-size: 1rem;
-    align-self: flex-end;
-    padding: 10px 20px;
+.delete-button {
+    margin-left: 10px;
+    background-color: #FF4C4C;
+    border: none;
+    color: #EEEEEE;
+    padding: 2px 8px;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
-#add:hover {
-    background-color: #00979F;
+#notes-container {
+    margin-top: 15px;
 }
 
-#new-goal-div {
-    display: flex;
-    flex-direction: column;
-    margin: 20px 20px;
-    align-items: center;
-}
-
-#new-goal-input {
-    width: 90%;
-    height: 5px;
-    color: black;
-    padding: 20px 5px;
-}
-
-#add-goal:hover {
-    background-color: #009CA3;
+.note {
+    background-color: #393E46;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    word-wrap: break-word;
 }
